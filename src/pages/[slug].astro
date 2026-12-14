@@ -1,0 +1,169 @@
+---
+// Ficha de producto: las 13 direcciones de la web anterior (/aceite-el-tesoro/,
+// /margarina-pan/, /oleina-de-palma/…).
+import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { PRODUCTOS, linea, producto, type Producto } from '../data/contenido.ts';
+import { SITE, wa } from '../lib/site.ts';
+import images from '../data/images.json';
+
+export function getStaticPaths() {
+  return PRODUCTOS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Producto };
+const l = linea(p.linea);
+const envase = 'envase' in images[p.foto];
+const esAceite = p.slug === 'aceite-el-tesoro';
+const msg = (motivo: string) => wa(`Hola, quiero ${motivo} de ${p.nombre}.`);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: p.nombre,
+  description: p.texto,
+  category: `${l.nombre} · ${p.tipo}`,
+  brand: { '@type': 'Brand', name: 'El Tesoro' },
+  image: `${SITE.url}/img/${p.foto}-${images[p.foto].widths.at(-1)}.jpg`,
+  url: `${SITE.url}/${p.slug}/`,
+};
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Catálogo', item: `${SITE.url}/catalogo/` },
+    { '@type': 'ListItem', position: 3, name: p.nombre, item: `${SITE.url}/${p.slug}/` },
+  ],
+};
+---
+
+<Base
+  title={`${p.nombre} | ${l.nombre} — El Tesoro`}
+  description={`${p.frase} ${p.texto}`.slice(0, 158).replace(/\s+\S*$/, '…')}
+  path={`/${p.slug}/`}
+  current="/catalogo/"
+  jsonLd={[ld, breadcrumb]}
+  waTexto={`Hola, quiero información sobre ${p.nombre}.`}
+>
+  <article class="pdp">
+    <header class="pdp__head">
+      <div class="wrap grid pdp__grid">
+        <div class="pdp__media">
+          <figure class:list={['pdp__fig', { 'pdp__fig--envase': envase, 'pdp__fig--alto': esAceite }]}>
+            <div class="photo">
+              <Picture
+                name={esAceite ? 'aceite-etiqueta' : p.foto}
+                alt={esAceite ? 'Aceite El Tesoro con su nueva etiqueta dorada' : p.alt}
+                sizes="(min-width: 1024px) 44vw, 92vw"
+                priority
+              />
+            </div>
+          </figure>
+        </div>
+        <div class="pdp__body">
+          <ol class="breadcrumb" role="list">
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/catalogo/">Catálogo</a></li>
+            <li><a href={`/catalogo/#${l.id}`}>{l.nombre}</a></li>
+          </ol>
+          <p class="label">{p.tipo}</p>
+          <h1 class="h2 pdp__title">{p.nombre}</h1>
+          <p class="lead pdp__frase">{p.frase}</p>
+          <p class="pdp__texto">{p.texto}</p>
+          <dl class="pdp__key">
+            <div>
+              <dt>{p.presentaciones.length > 1 ? 'Presentaciones' : 'Presentación'}</dt>
+              <dd class="num">{p.presentaciones.length > 1 ? p.presentaciones.map((x) => x.valor).join(' · ') : `${p.presentaciones[0].valor} — ${p.presentaciones[0].texto}`}</dd>
+            </div>
+            <div>
+              <dt>Línea</dt>
+              <dd>{l.nombre}</dd>
+            </div>
+          </dl>
+          <div class="pdp__ctas">
+            <a class="btn btn--gold" href={`/contacto/?producto=${p.slug}&motivo=1`}>Solicitar cotización <Icon name="arrow" /></a>
+            <a class="btn btn--outline" href={msg('solicitar una muestra')} rel="noopener" target="_blank">Solicitar muestra</a>
+          </div>
+          {esAceite && <a class="link pdp__distribuir" href="/contacto/?producto=aceite-el-tesoro&motivo=4">Quiero distribuir El Tesoro <Icon name="arrow" /></a>}
+        </div>
+      </div>
+    </header>
+
+    <section class="section pdp__info" aria-label="Información del producto">
+      <div class="wrap grid pdp__info-grid">
+        <section class="spec" aria-labelledby="usos">
+          <h2 id="usos" class="spec__h"><span class="num">01</span> Para qué sirve</h2>
+          <ul class="spec__list" role="list">{p.usos.map((u) => <li>{u}</li>)}</ul>
+        </section>
+        <section class="spec" aria-labelledby="carac">
+          <h2 id="carac" class="spec__h"><span class="num">02</span> Características</h2>
+          <ul class="spec__list" role="list">{p.caracteristicas.map((u) => <li>{u}</li>)}</ul>
+        </section>
+        <section class="spec" aria-labelledby="docs">
+          <h2 id="docs" class="spec__h"><span class="num">03</span> Certificaciones y documentación</h2>
+          <ul class="spec__list" role="list">{p.documentos.map((u) => <li>{u}</li>)}</ul>
+        </section>
+        <section class="spec spec--wide" aria-labelledby="pres">
+          <h2 id="pres" class="spec__h"><span class="num">04</span> {p.presentaciones.length > 1 ? 'Presentaciones' : 'Presentación'}</h2>
+          <dl class="pres">
+            {
+              p.presentaciones.map((x) => (
+                <div class="pres__item">
+                  <dt class="pres__v num">{x.valor}</dt>
+                  <dd class="pres__t">{x.texto}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+      </div>
+    </section>
+
+    {
+      esAceite && (
+        <section class="section gallery" aria-labelledby="gal-t">
+          <div class="wrap">
+            <h2 id="gal-t" class="label">Elige tu presentación</h2>
+            <div class="gallery__grid">
+              <figure class="gallery__a photo">
+                <Picture name="aceite-familia" alt="Presentaciones de Aceite El Tesoro" sizes="(min-width: 1024px) 60vw, 92vw" />
+              </figure>
+              <figure class="gallery__b photo">
+                <Picture name="aceite-botella" alt="Botella de Aceite El Tesoro" sizes="(min-width: 1024px) 28vw, 46vw" />
+              </figure>
+              <figure class="gallery__c photo">
+                <Picture name="aceite-20l" alt="Aceite El Tesoro en presentación de 20 litros" sizes="(min-width: 1024px) 60vw, 92vw" />
+              </figure>
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="docs-band" aria-labelledby="ficha-t">
+      <div class="wrap docs-band__inner">
+        <div>
+          <p class="label">Ficha técnica, muestra y cotización</p>
+          <h2 id="ficha-t" class="docs-band__t">La ficha técnica oficial se envía por el área comercial para tu equipo de compras y producción.</h2>
+        </div>
+        <div class="docs-band__ctas">
+          <a class="btn btn--gold" href={msg('la ficha técnica')} rel="noopener" target="_blank">Pedir ficha técnica <Icon name="arrow-up-right" size={16} /></a>
+          <a class="btn btn--ghost" href={`/contacto/?producto=${p.slug}&motivo=1`}>Solicitar cotización</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section related" aria-labelledby="rel-t">
+      <div class="wrap">
+        <div class="sec-head sec-head--row">
+          <h2 id="rel-t" class="h2 h2--md"><span>Productos</span> <span class="t2">relacionados.</span></h2>
+          <a class="link" href="/catalogo/">Ver el catálogo completo <Icon name="arrow" /></a>
+        </div>
+        <ul class="pgrid" role="list">
+          {p.relacionados.map((s, i) => <ProductCard p={producto(s)} delay={i * 70} />)}
+        </ul>
+      </div>
+    </section>
+  </article>
+</Base>

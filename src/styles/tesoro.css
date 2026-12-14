@@ -1,0 +1,1132 @@
+/* ──────────────────────────────────────────────────────────────
+   El Tesoro — identidad sobre la base de la familia Morano.
+   Burdeos del logotipo como acento (rellenos, líneas, texto sobre claro) y el
+   dorado de «Sabor» para el texto de acento sobre oscuro. Fondos neutros cálidos.
+   ────────────────────────────────────────────────────────────── */
+:root {
+  --gold: #771224; /* burdeos del logotipo (promedio de la palabra) */
+  --gold-ink: #771224; /* texto de acento sobre claro: 11:1 en blanco */
+  --gold-light: #f2aa4c; /* dorado de «Sabor»: texto de acento sobre oscuro */
+  --vino-hover: #8f1c31;
+  --black: #130e0d;
+  --black-900: #1a1311;
+  --black-800: #241b18;
+  --ivory: #f6f1ea;
+  --paper: #fbf8f4;
+  --header-h: 84px;
+}
+
+/* Botón principal: burdeos con texto blanco */
+.btn--gold {
+  --btn-bg: var(--gold);
+  --btn-fg: var(--white);
+  --btn-hover: var(--vino-hover);
+}
+@media (hover: hover) {
+  .btn--gold:hover {
+    color: var(--white);
+  }
+}
+
+/* Segunda línea de los títulos */
+.t2 {
+  color: var(--gold-ink);
+}
+.h2 {
+  display: grid;
+}
+
+/* ── Cabecera ── */
+.site-header__logo {
+  width: clamp(150px, 12vw, 176px);
+}
+.menu__logo {
+  width: 150px;
+}
+.site-nav > ul {
+  gap: clamp(16px, 1.8vw, 30px);
+}
+@media (max-width: 1080px) {
+  .site-nav {
+    display: none;
+  }
+  .site-header__actions {
+    margin-left: auto;
+  }
+  .menu-btn {
+    display: inline-grid;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --header-h: 70px;
+  }
+  .site-header__logo {
+    width: 132px;
+  }
+  .site-header__cta {
+    display: none;
+  }
+}
+
+/* ── Portada ── */
+.hero--tesoro .hero__media img {
+  object-position: 50% 50%;
+}
+@media (min-width: 1024px) {
+  .hero--tesoro .hero__content {
+    grid-column: 1 / span 8;
+  }
+}
+.hero--tesoro .hero__title {
+  font-size: clamp(2.6rem, 6.6vw, 6.4rem);
+}
+.hero--tesoro .hero__line:last-child > span {
+  color: var(--gold-light);
+}
+.hero--tesoro .hero__trust li {
+  letter-spacing: 0.14em;
+}
+@media (max-width: 1180px) {
+  .hero--tesoro .hero__trust {
+    gap: 10px 0;
+  }
+}
+@media (max-width: 767px) {
+  .hero--tesoro .hero__title {
+    font-size: clamp(2.3rem, 11vw, 3.6rem);
+  }
+  .hero--tesoro .hero__trust {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+  }
+  .hero--tesoro .hero__trust li {
+    white-space: normal;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 0.6875rem;
+    line-height: 1.45;
+  }
+}
+
+/* Encabezado de sección */
+.sec-head {
+  display: grid;
+  gap: 22px;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+.sec-head--row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: end;
+  gap: 22px var(--col-gap);
+}
+.sec-head--row > div {
+  display: grid;
+  gap: 22px;
+}
+.sec-head__text {
+  max-width: 52ch;
+}
+@media (max-width: 860px) {
+  .sec-head--row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Aceite El Tesoro (portada) ── */
+.star {
+  background: var(--paper);
+}
+.star__grid {
+  align-items: center;
+  row-gap: 48px;
+}
+.star__fig {
+  grid-column: 2 / span 4;
+}
+.star__frame {
+  position: relative;
+  isolation: isolate;
+}
+.star__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--gold);
+  transform: translate(16px, 16px);
+  z-index: -1;
+}
+/* La pieza de la etiqueta nueva va completa (9:16), sin recortes */
+.star__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.star__body {
+  grid-column: 7 / span 6;
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+.star__body .muted {
+  max-width: 56ch;
+}
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 6px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+}
+.sizes li {
+  flex: 1 1 auto;
+  padding: 14px 18px 14px 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sizes li + li {
+  padding-left: 18px;
+  border-left: 1px solid var(--line-soft);
+}
+.star__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 6px;
+}
+@media (max-width: 1023px) {
+  .star__fig {
+    grid-column: 1 / -1;
+    width: min(78%, 380px);
+    justify-self: center;
+  }
+  .star__body {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 560px) {
+  .sizes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .sizes li,
+  .sizes li + li {
+    padding: 12px 0;
+    border-left: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .sizes li:nth-child(-n + 3) {
+    border-top: 0;
+  }
+}
+
+/* ── Un Tesoro para cada necesidad ── */
+.needs__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.needs__item {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 14px;
+  height: 100%;
+  padding: 26px clamp(16px, 2vw, 28px) 30px 0;
+  text-decoration: none;
+}
+.needs__list > li + li .needs__item,
+.needs__list > li.needs__item + li.needs__item {
+  padding-left: clamp(16px, 2vw, 28px);
+}
+.needs__list > li + li {
+  border-left: 1px solid var(--line);
+}
+.needs__n {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-ink);
+}
+.needs__title {
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.needs__text {
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--gray-ink);
+}
+.needs__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.needs__more .arrow {
+  transition: transform var(--t-med) var(--ease-out);
+}
+@media (hover: hover) {
+  a.needs__item:hover .needs__more .arrow {
+    transform: translateX(6px);
+  }
+}
+@media (max-width: 1023px) {
+  .needs__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .needs__list > li:nth-child(3) {
+    border-left: 0;
+  }
+  .needs__list > li:nth-child(3) .needs__item,
+  .needs__list > li.needs__item:nth-child(3) {
+    padding-left: 0;
+  }
+  .needs__list > li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 560px) {
+  .needs__list {
+    grid-template-columns: 1fr;
+  }
+  .needs__list > li + li {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .needs__list > li + li .needs__item,
+  .needs__list > li.needs__item + li.needs__item {
+    padding-left: 0;
+  }
+}
+
+/* ── Tarjetas de producto ── */
+.featured {
+  background: var(--paper);
+  border-top: 1px solid var(--line-soft);
+}
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(40px, 4vw, 56px) var(--col-gap);
+  margin: 0;
+  padding: 0;
+}
+.pcard__link {
+  display: grid;
+  align-content: start;
+  height: 100%;
+  text-decoration: none;
+}
+.pcard__media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 20px;
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+}
+.pcard__media img {
+  transition: transform 1.2s var(--ease-out);
+}
+/* Envases (cajas y margarina): enteros, centrados sobre blanco */
+.pcard__media--envase img {
+  object-fit: contain;
+  padding: 6%;
+}
+.pcard__linea {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.pcard__title {
+  margin-top: 10px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.pcard__text {
+  margin-top: 10px;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--gray-ink);
+}
+.pcard__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.pcard__more .arrow {
+  transition: transform var(--t-med) var(--ease-out);
+}
+@media (hover: hover) {
+  .pcard__link:hover .pcard__media img {
+    transform: scale(1.035);
+  }
+  .pcard__link:hover .pcard__more .arrow {
+    transform: translateX(6px);
+  }
+  .pcard__link:hover .pcard__title {
+    color: var(--gold-ink);
+  }
+}
+@media (max-width: 1023px) {
+  .pgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .pgrid {
+    grid-template-columns: 1fr;
+  }
+}
+.featured__more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(48px, 5vw, 72px);
+}
+
+/* ── Profesionales (portada) ── */
+.pro {
+  background: var(--black);
+  color: var(--white);
+  padding-block: clamp(72px, 9vw, 128px);
+}
+.pro .label {
+  color: rgba(255, 255, 255, 0.72);
+}
+.pro .t2 {
+  color: var(--gold-light);
+}
+.pro__grid {
+  align-items: center;
+  row-gap: 48px;
+}
+.pro__body {
+  grid-column: 1 / span 6;
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.pro__body .lead {
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 48ch;
+}
+.pro__note {
+  max-width: 52ch;
+  color: rgba(255, 255, 255, 0.66);
+}
+.pro__body .hero__ctas {
+  margin-top: 8px;
+}
+.pro__fig {
+  grid-column: 8 / span 5;
+}
+.pro__fig .photo {
+  aspect-ratio: 4 / 5;
+}
+@media (max-width: 1023px) {
+  .pro__body,
+  .pro__fig {
+    grid-column: 1 / -1;
+  }
+  .pro__fig {
+    width: min(100%, 520px);
+  }
+}
+
+/* ── Calidad (portada y página) ── */
+.quality-home__grid {
+  row-gap: 48px;
+  align-items: start;
+}
+.quality-home__text {
+  grid-column: 1 / span 5;
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.proof {
+  grid-column: 7 / -1;
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--ink);
+}
+.proof__item {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.proof__item dt {
+  grid-row: span 2;
+  padding-top: 6px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gray-ink);
+}
+.proof__item dd {
+  margin: 0;
+}
+.proof__dato {
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.proof__txt {
+  font-size: var(--fs-small);
+  color: var(--gray-ink);
+}
+.proof--wide {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.proof--wide .proof__item {
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 10px;
+  padding: 26px 24px 30px 0;
+  border-bottom: 0;
+}
+.proof--wide .proof__item + .proof__item {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+.proof--wide .proof__item dt {
+  grid-row: auto;
+  padding: 0;
+}
+.fineprint {
+  margin-top: clamp(40px, 5vw, 64px);
+  font-size: 0.75rem;
+  color: var(--gray);
+}
+@media (max-width: 1023px) {
+  .quality-home__text,
+  .proof {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .proof--wide {
+    grid-template-columns: 1fr;
+  }
+  .proof--wide .proof__item,
+  .proof--wide .proof__item + .proof__item {
+    padding: 22px 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+@media (max-width: 480px) {
+  .proof__item {
+    grid-template-columns: 1fr;
+  }
+  .proof__item dt {
+    grid-row: auto;
+    padding: 0 0 4px;
+  }
+}
+.q-attr {
+  background: var(--paper);
+  border-top: 1px solid var(--line-soft);
+}
+.q-attr__grid {
+  row-gap: 28px;
+}
+.q-attr__head {
+  grid-column: 1 / span 4;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.q-attr__list {
+  grid-column: 6 / -1;
+  margin: 0 0 clamp(36px, 5vw, 64px);
+}
+@media (max-width: 1023px) {
+  .q-attr__head,
+  .q-attr__list {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── Páginas interiores ── */
+.page-head__title-2 {
+  color: var(--gold-ink);
+}
+.page-head__more {
+  margin-top: 18px;
+  max-width: 68ch;
+}
+
+/* Banda de cierre (ficha técnica, cotización) */
+.docs-band {
+  background: var(--black);
+  color: var(--white);
+  padding-block: clamp(56px, 7vw, 96px);
+}
+.docs-band .label {
+  color: rgba(255, 255, 255, 0.72);
+}
+.docs-band__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto;
+  align-items: end;
+  gap: 32px 64px;
+}
+.docs-band__inner > div:first-child {
+  display: grid;
+  gap: 18px;
+}
+.docs-band__t {
+  max-width: 44ch;
+  font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+  font-weight: 300;
+  line-height: 1.38;
+  text-wrap: balance;
+}
+.docs-band__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.docs-band--light {
+  background: var(--ivory);
+  color: var(--ink);
+}
+.docs-band--light .label {
+  color: var(--ink);
+}
+@media (max-width: 960px) {
+  .docs-band__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Catálogo */
+.cat-line + .cat-line {
+  border-top: 1px solid var(--line-soft);
+}
+.cat-line:nth-of-type(even) {
+  background: var(--paper);
+}
+.cat-line__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px var(--col-gap);
+  align-items: end;
+  margin-bottom: clamp(36px, 4vw, 56px);
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--ink);
+}
+.cat-line__count {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.cat-line__text {
+  grid-column: 1 / -1;
+  max-width: 64ch;
+}
+
+/* Industria */
+.ind-line--alt {
+  background: var(--paper);
+}
+.ind-line + .ind-line {
+  border-top: 1px solid var(--line-soft);
+}
+.ind-line__grid {
+  row-gap: 40px;
+  align-items: start;
+}
+.ind-line__body {
+  grid-column: 1 / span 5;
+  display: grid;
+  gap: 22px;
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
+}
+.ind-list {
+  grid-column: 7 / -1;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+.ind-list__item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 22px;
+  align-items: center;
+  padding: 16px 4px 16px 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+.ind-list__media {
+  aspect-ratio: 4 / 3;
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+}
+.ind-list__media img {
+  object-fit: contain;
+  padding: 6%;
+}
+.ind-list__txt {
+  display: grid;
+  gap: 4px;
+}
+.ind-list__name {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.ind-list__frase {
+  font-size: var(--fs-small);
+  color: var(--gray-ink);
+}
+.ind-list__item .arrow {
+  transition: transform var(--t-med) var(--ease-out);
+}
+@media (hover: hover) {
+  .ind-list__item:hover .ind-list__name {
+    color: var(--gold-ink);
+  }
+  .ind-list__item:hover .arrow {
+    transform: translateX(6px);
+  }
+}
+@media (max-width: 1023px) {
+  .ind-line__body,
+  .ind-list {
+    grid-column: 1 / -1;
+    position: static;
+  }
+}
+@media (max-width: 480px) {
+  .ind-list__item {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .ind-list__item .arrow {
+    display: none;
+  }
+}
+
+/* Food Service */
+.fs-pro__grid {
+  row-gap: 40px;
+  align-items: start;
+}
+.fs-pro__body {
+  grid-column: 1 / span 5;
+  display: grid;
+  gap: 22px;
+}
+.clients {
+  grid-column: 7 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--col-gap);
+  margin: 0;
+  padding: 0;
+}
+.clients li {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.twenty {
+  background: var(--black);
+  color: var(--white);
+  padding-block: clamp(72px, 9vw, 128px);
+}
+.twenty .label {
+  color: rgba(255, 255, 255, 0.72);
+}
+.twenty .t2 {
+  color: var(--gold-light);
+}
+.twenty__grid {
+  row-gap: 40px;
+  align-items: center;
+}
+.twenty__fig {
+  grid-column: 1 / span 6;
+}
+.twenty__fig .photo {
+  aspect-ratio: 3 / 2;
+}
+.twenty__body {
+  grid-column: 8 / -1;
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+.twenty__body .lead {
+  color: rgba(255, 255, 255, 0.86);
+}
+@media (max-width: 1023px) {
+  .fs-pro__body,
+  .clients,
+  .twenty__fig,
+  .twenty__body {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 400px) {
+  .clients {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Nosotros */
+.about-t__grid {
+  row-gap: 40px;
+  align-items: center;
+}
+.about-t__fig {
+  grid-column: 1 / span 6;
+}
+.about-t__fig .photo {
+  aspect-ratio: 3 / 2;
+}
+.about-t__body {
+  grid-column: 8 / -1;
+  display: grid;
+  gap: 22px;
+}
+.chain {
+  background: var(--paper);
+  border-top: 1px solid var(--line-soft);
+}
+.needs__list--static .needs__item {
+  grid-template-rows: auto auto 1fr;
+}
+@media (max-width: 1023px) {
+  .about-t__fig,
+  .about-t__body {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── Ficha de producto ── */
+.pdp__head {
+  padding: calc(var(--header-h) + clamp(28px, 4vw, 56px)) 0 clamp(56px, 6vw, 88px);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line-soft);
+}
+.pdp__grid {
+  row-gap: 36px;
+  align-items: center;
+}
+.pdp__media {
+  grid-column: 1 / span 6;
+}
+.pdp__fig .photo {
+  aspect-ratio: 1 / 1;
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+}
+.pdp__fig--envase .photo img {
+  object-fit: contain;
+  padding: 7%;
+}
+/* Aceite El Tesoro: la pieza vertical de la etiqueta nueva, completa */
+.pdp__fig--alto {
+  width: min(100%, 440px);
+  margin-inline: auto;
+}
+.pdp__fig--alto .photo {
+  aspect-ratio: 9 / 16;
+  border: 0;
+}
+.pdp__body {
+  grid-column: 8 / -1;
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.pdp__body .breadcrumb {
+  margin-bottom: 4px;
+}
+.pdp__title {
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+}
+.pdp__frase {
+  max-width: 40ch;
+}
+.pdp__texto {
+  max-width: 58ch;
+  color: var(--gray-ink);
+}
+.pdp__key {
+  display: grid;
+  width: 100%;
+  margin: 8px 0 0;
+  border-top: 1px solid var(--line);
+}
+.pdp__key > div {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pdp__key dt {
+  padding-top: 3px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gray-ink);
+}
+.pdp__key dd {
+  margin: 0;
+  font-weight: 500;
+}
+.pdp__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+.pdp__distribuir {
+  margin-top: 6px;
+}
+@media (max-width: 1023px) {
+  .pdp__media,
+  .pdp__body {
+    grid-column: 1 / -1;
+  }
+  .pdp__media {
+    order: 2;
+  }
+  .pdp__fig {
+    width: min(100%, 520px);
+  }
+  .pdp__fig--alto {
+    width: min(78%, 360px);
+  }
+}
+@media (max-width: 480px) {
+  .pdp__key > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+.pdp__info-grid {
+  row-gap: clamp(40px, 5vw, 64px);
+}
+.spec {
+  grid-column: span 4;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.spec--wide {
+  grid-column: 1 / -1;
+}
+.spec__h {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.spec__h .num {
+  color: var(--gold-ink);
+}
+.spec__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+}
+.spec__list li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 1rem;
+}
+.pres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 var(--col-gap);
+  margin: 0;
+}
+.pres__item {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.pres__v {
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.pres__t {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--gray-ink);
+}
+@media (max-width: 1023px) {
+  .spec {
+    grid-column: 1 / -1;
+  }
+}
+
+.gallery {
+  padding-top: 0;
+}
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--col-gap);
+  margin-top: 24px;
+}
+.gallery__a {
+  grid-column: 1 / span 8;
+  aspect-ratio: 3 / 2;
+}
+.gallery__b {
+  grid-column: 9 / -1;
+  grid-row: span 2;
+}
+.gallery__c {
+  grid-column: 1 / span 8;
+  aspect-ratio: 3 / 2;
+}
+@media (max-width: 760px) {
+  .gallery__a,
+  .gallery__c {
+    grid-column: 1 / -1;
+  }
+  .gallery__b {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 4 / 5;
+  }
+}
+.related {
+  border-top: 1px solid var(--line-soft);
+}
+.related .h2 {
+  display: block;
+}
+
+/* ── Pie ── */
+.site-footer__logo {
+  width: 200px;
+}
+.site-footer__top--tesoro {
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1100px) {
+  .site-footer__top--tesoro {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .site-footer__top--tesoro .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .site-footer__top--tesoro {
+    grid-template-columns: 1fr 1fr;
+  }
+  .site-footer__top--tesoro .site-footer__contact {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── WhatsApp fijo ── */
+.wa-float {
+  position: fixed;
+  right: clamp(14px, 2vw, 28px);
+  bottom: clamp(14px, 2vw, 28px);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 18px 0 14px;
+  color: var(--white);
+  background: var(--black);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 30px rgba(19, 14, 13, 0.28);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color var(--t-fast), transform var(--t-med) var(--ease-out);
+}
+.wa-float .icon {
+  color: #25d366;
+}
+@media (hover: hover) {
+  .wa-float:hover {
+    background: var(--gold);
+  }
+}
+.menu-open .wa-float {
+  display: none;
+}
+/* En la portada aparece al dejar atrás la foto (no tapa la franja de confianza) */
+.wa-float[data-oculto='true'] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+}
+.wa-float {
+  transition: background-color var(--t-fast), opacity var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out), visibility var(--t-med);
+}
+@media (max-width: 560px) {
+  .wa-float {
+    width: 52px;
+    padding: 0;
+    justify-content: center;
+  }
+  .wa-float__txt {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .hero--tesoro .hero__trust li::before {
+    background: var(--gold-light);
+  }
+}
+@media (min-width: 1024px) {
+  .q-attr__head {
+    margin-bottom: clamp(36px, 5vw, 64px);
+  }
+}

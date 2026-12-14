@@ -1,0 +1,200 @@
+{
+  "palma": {
+    "width": 2560,
+    "height": 1509,
+    "widths": [
+      960,
+      1440,
+      1920,
+      2560
+    ],
+    "color": "#d8c8b8",
+    "v": "0ef6e466"
+  },
+  "aceite-etiqueta": {
+    "width": 900,
+    "height": 1600,
+    "widths": [
+      640,
+      900
+    ],
+    "color": "#281808",
+    "v": "b29cbbaf"
+  },
+  "aceite-botella": {
+    "width": 1128,
+    "height": 1692,
+    "widths": [
+      640,
+      960,
+      1128
+    ],
+    "color": "#6898d8",
+    "v": "441d8dd4"
+  },
+  "aceite-20l": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      960,
+      1280
+    ],
+    "color": "#c8d8f8",
+    "v": "09ccc169"
+  },
+  "aceite-familia": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      960,
+      1280
+    ],
+    "color": "#f8f8f8",
+    "v": "ecdabf79"
+  },
+  "despacho": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      640,
+      960,
+      1086
+    ],
+    "color": "#282828",
+    "v": "c6bf0ac6"
+  },
+  "mesa-cocina": {
+    "width": 1008,
+    "height": 844,
+    "widths": [
+      640,
+      960,
+      1008
+    ],
+    "color": "#f8f8f8",
+    "v": "d6815c23"
+  },
+  "oleina": {
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      640,
+      960,
+      1254
+    ],
+    "color": "#c8c8c8",
+    "v": "6bc34071"
+  },
+  "suave": {
+    "width": 722,
+    "height": 570,
+    "widths": [
+      480,
+      720
+    ],
+    "color": "#f8f8f8",
+    "v": "0f5fc866",
+    "envase": true
+  },
+  "pan": {
+    "width": 688,
+    "height": 570,
+    "widths": [
+      480,
+      688
+    ],
+    "color": "#f8f8f8",
+    "v": "fe89e268",
+    "envase": true
+  },
+  "dorado": {
+    "width": 688,
+    "height": 570,
+    "widths": [
+      480,
+      688
+    ],
+    "color": "#f8f8f8",
+    "v": "7eca3480",
+    "envase": true
+  },
+  "alinado": {
+    "width": 688,
+    "height": 570,
+    "widths": [
+      480,
+      688
+    ],
+    "color": "#f8f8f8",
+    "v": "bdd59a36",
+    "envase": true
+  },
+  "real": {
+    "width": 688,
+    "height": 570,
+    "widths": [
+      480,
+      688
+    ],
+    "color": "#f8f8f8",
+    "v": "6d8686e0",
+    "envase": true
+  },
+  "multiproposito": {
+    "width": 688,
+    "height": 570,
+    "widths": [
+      480,
+      688
+    ],
+    "color": "#f8f8f8",
+    "v": "23b25900",
+    "envase": true
+  },
+  "reposteria": {
+    "width": 688,
+    "height": 570,
+    "widths": [
+      480,
+      688
+    ],
+    "color": "#f8f8f8",
+    "v": "28110876",
+    "envase": true
+  },
+  "hojaldre": {
+    "width": 1600,
+    "height": 980,
+    "widths": [
+      480,
+      720
+    ],
+    "color": "#f8f8f8",
+    "v": "11eddc53",
+    "envase": true
+  },
+  "fritta": {
+    "width": 688,
+    "height": 570,
+    "widths": [
+      480,
+      688
+    ],
+    "color": "#f8f8f8",
+    "v": "103a4333",
+    "envase": true
+  },
+  "grassa": {
+    "width": 688,
+    "height": 570,
+    "widths": [
+      480,
+      688
+    ],
+    "color": "#f8f8f8",
+    "v": "ca49bdac",
+    "envase": true
+  }
+}

@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Picture from '../components/Picture.astro';
+import Icon from '../components/Icon.astro';
+import { INDUSTRIA, linea, producto } from '../data/contenido.ts';
+import { wa } from '../lib/site.ts';
+---
+
+<Base
+  title="Industria | Soluciones para la industria alimentaria — El Tesoro"
+  description="Margarinas para panificación, repostería y hojaldre, oleína de palma y grasas vegetales para frituras y procesos térmicos. Productos vegetales para procesos que exigen funcionalidad y rendimiento."
+  path="/industria/"
+  current="/industria/"
+  waTexto="Hola, quiero asesoría para mi proceso industrial."
+>
+  <PageHead
+    migas={[['Industria']]}
+    titulo={['Soluciones para la', 'industria alimentaria.']}
+    lead="Productos vegetales para procesos que exigen funcionalidad, consistencia y rendimiento."
+    saltos={INDUSTRIA.lineas.map((l) => ({ href: `#${l.id}`, label: l.titulo }))}
+    saltosLabel="Líneas"
+  >
+    <p class="page-head__more muted">{INDUSTRIA.intro}</p>
+  </PageHead>
+
+  {
+    INDUSTRIA.lineas.map((l, i) => (
+      <section class:list={['section', 'ind-line', { 'ind-line--alt': i % 2 === 1 }]} id={l.id} aria-labelledby={`${l.id}-t`}>
+        <div class="wrap grid ind-line__grid">
+          <div class="ind-line__body">
+            <p class="label reveal">Línea {String(i + 1).padStart(2, '0')}</p>
+            <h2 id={`${l.id}-t`} class="h2 h2--md reveal">{l.titulo}</h2>
+            <p class="lead reveal">{linea(l.id).texto}</p>
+          </div>
+          <ul class="ind-list" role="list">
+            {l.productos.map((s, k) => {
+              const p = producto(s);
+              return (
+                <li class="reveal" data-delay={k * 60}>
+                  <a class="ind-list__item" href={`/${p.slug}/`}>
+                    <span class="ind-list__media photo">
+                      <Picture name={p.foto} alt="" sizes="96px" />
+                    </span>
+                    <span class="ind-list__txt">
+                      <span class="ind-list__name">{p.nombre}</span>
+                      <span class="ind-list__frase">{p.frase}</span>
+                    </span>
+                    <Icon name="arrow" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="docs-band" aria-labelledby="proc-t">
+    <div class="wrap docs-band__inner">
+      <div>
+        <p class="label">Conversemos sobre tu proceso</p>
+        <h2 id="proc-t" class="docs-band__t">{INDUSTRIA.proceso}</h2>
+      </div>
+      <div class="docs-band__ctas">
+        <a class="btn btn--gold" href={wa('Hola, quiero asesoría sobre los productos El Tesoro para mi proceso.')} rel="noopener" target="_blank">Solicitar asesoría <Icon name="arrow-up-right" size={16} /></a>
+        <a class="btn btn--ghost" href="/contacto/?motivo=2">Pedir una muestra</a>
+        <a class="btn btn--ghost" href="/contacto/?motivo=1">Cotizar</a>
+      </div>
+    </div>
+  </section>
+</Base>

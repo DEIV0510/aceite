@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Página no encontrada | El Tesoro" description="La página que buscas no existe o cambió de dirección." path="/404/" noindex>
+  <section class="wrap notfound">
+    <p class="label">Error 404</p>
+    <h1 class="display notfound__title">Página no encontrada</h1>
+    <p class="lead muted">La dirección no existe o cambió. Puedes volver al inicio o ver el catálogo.</p>
+    <div class="hero__ctas">
+      <a class="btn btn--gold" href="/">Ir al inicio <Icon name="arrow" /></a>
+      <a class="btn btn--outline" href="/catalogo/">Catálogo</a>
+    </div>
+  </section>
+</Base>

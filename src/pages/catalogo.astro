@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { LINEAS, PRODUCTOS, deLinea } from '../data/contenido.ts';
+import { SITE } from '../lib/site.ts';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Catálogo El Tesoro',
+  itemListElement: PRODUCTOS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.nombre, url: `${SITE.url}/${p.slug}/` })),
+};
+---
+
+<Base
+  title="Catálogo | Trece productos del hogar a la industria — El Tesoro"
+  description="Aceite El Tesoro, margarina Mesa & Cocina, margarinas para panificación, repostería y hojaldre, oleína de palma y grasas para fritura. Trece productos organizados por aplicación."
+  path="/catalogo/"
+  current="/catalogo/"
+  jsonLd={[ld]}
+>
+  <PageHead
+    migas={[['Catálogo']]}
+    titulo={['Trece productos,', 'una sola línea.']}
+    lead="Del hogar a la industria, organizados por aplicación. Cada ficha reúne descripción, aplicaciones, presentación, características, certificaciones y solicitudes de muestra o cotización."
+    saltos={LINEAS.map((l) => ({ href: `#${l.id}`, label: l.nombre }))}
+    saltosLabel="Líneas"
+  />
+
+  {
+    LINEAS.map((l) => {
+      const items = deLinea(l.id);
+      return (
+        <section class="section cat-line" id={l.id} aria-labelledby={`${l.id}-t`}>
+          <div class="wrap">
+            <div class="cat-line__head">
+              <h2 id={`${l.id}-t`} class="h2 h2--md">{l.nombre}</h2>
+              <p class="cat-line__count num">
+                {items.length} {items.length === 1 ? 'producto' : 'productos'}
+              </p>
+              <p class="muted cat-line__text">{l.texto}</p>
+            </div>
+            <ul class="pgrid" role="list">
+              {items.map((p, i) => (
+                <ProductCard p={p} texto="texto" h="h3" delay={(i % 3) * 70} />
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    })
+  }
+</Base>

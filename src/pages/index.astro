@@ -1,0 +1,190 @@
+---
+import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Contacto from '../components/Contacto.astro';
+import { CALIDAD, DESTACADOS, HOME, SEGMENTOS, producto } from '../data/contenido.ts';
+import { SITE, wa } from '../lib/site.ts';
+import images from '../data/images.json';
+
+const aceite = producto('aceite-el-tesoro');
+const v = `?v=${images.palma.v}`;
+const heroSet = images.palma.widths.map((w) => `/img/palma-${w}.avif${v} ${w}w`).join(', ');
+---
+
+<Base
+  title="El Tesoro | Aceites, margarinas y grasas vegetales — Despierta el Sabor"
+  description="Aceites, margarinas y grasas vegetales para el hogar, la gastronomía y la industria. Aceite El Tesoro de 220 ml a 20 L, margarinas para panificación, repostería y hojaldre, y oleína de palma."
+  path="/"
+  overlayHeader
+>
+  <Fragment slot="preload">
+    <link rel="preload" as="image" type="image/avif" imagesrcset={heroSet} imagesizes="100vw" fetchpriority="high" />
+  </Fragment>
+
+  <!-- Portada: la misma foto de la web anterior (frutos de palma y aceite) -->
+  <section class="hero hero--tesoro" id="inicio" aria-labelledby="hero-title">
+    <div class="hero__media" data-parallax="0.1">
+      <Picture name="palma" alt="" sizes="100vw" priority />
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__content">
+        <p class="label hero__label">El Tesoro · {SITE.lema}</p>
+        <h1 id="hero-title" class="display hero__title">
+          <span class="visually-hidden">El Tesoro — </span>
+          {HOME.titulo.map((t) => <span class="hero__line"><span>{t}</span></span>)}
+        </h1>
+        <p class="lead hero__sub">{HOME.texto}</p>
+        <div class="hero__ctas">
+          <a class="btn btn--gold" href="/catalogo/">Conoce nuestros productos <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href="/contacto/">Solicita una cotización</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="hero__foot">
+        <ul class="hero__trust" role="list">
+          {HOME.confianza.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aceite El Tesoro: la etiqueta nueva completa -->
+  <section class="section star" aria-labelledby="star-title">
+    <div class="wrap grid star__grid">
+      <figure class="star__fig reveal">
+        <div class="star__frame">
+          <Picture name="aceite-etiqueta" alt="Aceite El Tesoro con su nueva etiqueta dorada" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 86vw" />
+        </div>
+      </figure>
+      <div class="star__body">
+        <p class="label reveal">Aceite vegetal de palma</p>
+        <h2 id="star-title" class="h2 reveal">
+          <span>Aceite</span>
+          <span class="t2">El Tesoro.</span>
+        </h2>
+        <p class="lead reveal">{aceite.frase}</p>
+        <p class="muted reveal">{aceite.texto}</p>
+        <ol class="sizes reveal" role="list" aria-label="Presentaciones">
+          {aceite.presentaciones.map((p) => <li class="num">{p.valor}</li>)}
+        </ol>
+        <div class="star__ctas reveal">
+          <a class="btn btn--gold" href={`/${aceite.slug}/`}>Ver ficha y presentaciones <Icon name="arrow" /></a>
+          <a class="link" href="/contacto/?producto=aceite-el-tesoro&motivo=4">Quiero distribuir El Tesoro <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Un Tesoro para cada necesidad -->
+  <section class="section needs" aria-labelledby="needs-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="label reveal">Portafolio</p>
+          <h2 id="needs-title" class="h2 h2--md reveal">
+            <span>Un Tesoro para</span>
+            <span class="t2">cada necesidad.</span>
+          </h2>
+        </div>
+        <p class="muted sec-head__text reveal">{HOME.portafolio}</p>
+      </div>
+      <ol class="needs__list" role="list">
+        {
+          SEGMENTOS.map((s, i) => (
+            <li class="reveal" data-delay={i * 70}>
+              <a class="needs__item" href={s.href}>
+                <span class="needs__n num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="needs__title">{s.titulo}</span>
+                <span class="needs__text">{s.texto}</span>
+                <span class="needs__more">
+                  {s.enlace} <Icon name="arrow" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Productos destacados -->
+  <section class="section featured" aria-labelledby="featured-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="label reveal">Productos</p>
+          <h2 id="featured-title" class="h2 h2--md reveal">
+            <span>Descubre nuestro</span>
+            <span class="t2">portafolio.</span>
+          </h2>
+        </div>
+        <p class="muted sec-head__text reveal">{HOME.productos}</p>
+      </div>
+      <ul class="pgrid" role="list">
+        {DESTACADOS.map((s, i) => <ProductCard p={producto(s)} delay={(i % 3) * 70} />)}
+      </ul>
+      <div class="featured__more reveal">
+        <a class="btn btn--outline" href="/catalogo/">Ver los 13 productos <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profesionales: el despacho de cajas El Tesoro -->
+  <section class="pro" aria-labelledby="pro-title">
+    <div class="wrap grid pro__grid">
+      <div class="pro__body">
+        <p class="label reveal">Profesionales</p>
+        <h2 id="pro-title" class="h2 h2--md reveal">
+          <span>Soluciones que trabajan</span>
+          <span class="t2">al ritmo de tu negocio.</span>
+        </h2>
+        <p class="lead reveal">{HOME.profesionales}</p>
+        <p class="pro__note reveal">{HOME.profesionales2}</p>
+        <div class="hero__ctas reveal">
+          <a class="btn btn--gold" href={wa('Hola, quiero hablar con un asesor de El Tesoro.')} rel="noopener" target="_blank">Hablar con un asesor <Icon name="arrow-up-right" size={16} /></a>
+          <a class="btn btn--ghost" href="/contacto/">Solicitar cotización</a>
+        </div>
+      </div>
+      <figure class="pro__fig reveal">
+        <div class="photo">
+          <Picture name="despacho" alt="Montacargas cargando cajas de El Tesoro en un contenedor" sizes="(min-width: 1024px) 34vw, 92vw" />
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Calidad -->
+  <section class="section quality-home" aria-labelledby="quality-title">
+    <div class="wrap grid quality-home__grid">
+      <div class="quality-home__text">
+        <p class="label reveal">Calidad</p>
+        <h2 id="quality-title" class="h2 h2--md reveal">
+          <span>Calidad desde el producto</span>
+          <span class="t2">hasta tu proceso.</span>
+        </h2>
+        <p class="muted reveal">{CALIDAD.portada}</p>
+        <a class="link reveal" href="/calidad/">Conocer nuestro compromiso con la calidad <Icon name="arrow" /></a>
+      </div>
+      <dl class="proof">
+        {
+          CALIDAD.respaldo.map((r, i) => (
+            <div class="proof__item reveal" data-delay={i * 70}>
+              <dt>{r.titulo}</dt>
+              <dd class="proof__dato">{r.dato}</dd>
+              <dd class="proof__txt">{r.texto}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div class="wrap">
+      <p class="fineprint reveal">{HOME.nota}</p>
+    </div>
+  </section>
+
+  <Contacto />
+</Base>

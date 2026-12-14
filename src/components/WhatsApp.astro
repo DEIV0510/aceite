@@ -1,0 +1,18 @@
+---
+// Botón fijo de WhatsApp (reemplaza el chat de la web anterior): abre el chat del
+// área comercial con un mensaje ya escrito según la página.
+import Icon from './Icon.astro';
+import { wa } from '../lib/site.ts';
+interface Props {
+  texto?: string;
+  /** En la portada empieza oculto y aparece al dejar atrás la foto. */
+  oculto?: boolean;
+}
+const { texto = 'Hola, quiero información sobre los productos El Tesoro.', oculto = false } = Astro.props;
+---
+
+<a class="wa-float" href={wa(texto)} rel="noopener" target="_blank" data-wa-float data-oculto={oculto ? "true" : undefined}>
+  <Icon name="whatsapp" size={26} />
+  <span class="wa-float__txt">Escríbenos</span>
+  <span class="visually-hidden">por WhatsApp</span>
+</a>

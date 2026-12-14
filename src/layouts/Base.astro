@@ -1,0 +1,99 @@
+---
+import '../styles/base.css';
+import '../styles/site.css';
+import '../styles/familia.css';
+import '../styles/tesoro.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsApp from '../components/WhatsApp.astro';
+import { SITE } from '../lib/site.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Ruta de la página (canónica), p. ej. "/catalogo/". */
+  path: string;
+  overlayHeader?: boolean;
+  noindex?: boolean;
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'product';
+  jsonLd?: Record<string, unknown>[];
+  /** Ruta activa en la navegación. */
+  current?: string;
+  /** Mensaje del botón flotante de WhatsApp. */
+  waTexto?: string;
+}
+const {
+  title,
+  description,
+  path,
+  overlayHeader = false,
+  noindex = false,
+  ogImage = '/img/og-el-tesoro.jpg',
+  ogType = 'website',
+  jsonLd = [],
+  current,
+  waTexto,
+} = Astro.props;
+
+const canonical = SITE.url + path;
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#organization`,
+  name: 'El Tesoro',
+  slogan: SITE.lema,
+  url: `${SITE.url}/`,
+  logo: `${SITE.url}/brand/tesoro.png`,
+  image: `${SITE.url}/img/og-el-tesoro.jpg`,
+  description: SITE.descripcion,
+  telephone: SITE.telefono,
+  address: { '@type': 'PostalAddress', addressCountry: 'CO' },
+  parentOrganization: { '@type': 'Organization', name: 'Morano Gruppo', url: SITE.gruppoUrl },
+};
+const ld = [organization, ...jsonLd];
+const ldJson = JSON.stringify(ld.length === 1 ? ld[0] : ld).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    <meta property="og:type" content={ogType === 'product' ? 'website' : ogType} />
+    <meta property="og:site_name" content="El Tesoro" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={SITE.url + ogImage} />
+    <meta property="og:locale" content="es_CO" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#120d0c" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/jost-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={ldJson} />
+    <slot name="preload" />
+    <slot name="head" />
+  </head>
+  <body data-overlay-header={overlayHeader ? 'true' : undefined}>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <Header overlay={overlayHeader} current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsApp texto={waTexto} oculto={overlayHeader} />
+    <script>
+      import '../scripts/site.ts';
+      import '../scripts/analytics.ts';
+    </script>
+  </body>
+</html>

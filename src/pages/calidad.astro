@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { CALIDAD, HOME } from '../data/contenido.ts';
+---
+
+<Base
+  title="Calidad | Calidad documentada en cada lote — El Tesoro"
+  description="Certificado de análisis por lote, certificación Kosher en Oleína de Palma y Margarina Mesa & Cocina, registro sanitario RSAF18I2505 y fichas técnicas oficiales."
+  path="/calidad/"
+  current="/calidad/"
+  waTexto="Hola, quiero solicitar la ficha técnica de un producto El Tesoro."
+>
+  <PageHead migas={[['Calidad']]} titulo={['Calidad documentada', 'en cada lote.']} lead={CALIDAD.frase}>
+    <p class="page-head__more muted">{CALIDAD.intro}</p>
+  </PageHead>
+
+  <section class="section" aria-labelledby="resp-t">
+    <div class="wrap">
+      <h2 id="resp-t" class="visually-hidden">Respaldo</h2>
+      <dl class="proof proof--wide">
+        {
+          CALIDAD.respaldo.map((r, i) => (
+            <div class="proof__item reveal" data-delay={i * 70}>
+              <dt>{r.titulo}</dt>
+              <dd class="proof__dato">{r.dato}</dd>
+              <dd class="proof__txt">{r.texto}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section q-attr" aria-labelledby="attr-t">
+    <div class="wrap grid q-attr__grid">
+      <div class="q-attr__head">
+        <p class="label reveal">01</p>
+        <h2 id="attr-t" class="h2 h2--md reveal">
+          <span>Atributos</span>
+          <span class="t2">del portafolio.</span>
+        </h2>
+      </div>
+      <ul class="items q-attr__list" role="list">
+        {
+          CALIDAD.atributos.map((a, i) => (
+            <li class="items__item reveal" data-delay={(i % 2) * 60}>
+              <span class="items__name">{a}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="q-attr__head">
+        <p class="label reveal">02</p>
+        <h2 class="h2 h2--md reveal">
+          <span>Nuestro</span>
+          <span class="t2">compromiso.</span>
+        </h2>
+      </div>
+      <ul class="items q-attr__list" role="list">
+        {
+          CALIDAD.pilares.map((a, i) => (
+            <li class="items__item reveal" data-delay={(i % 2) * 60}>
+              <span class="items__name">{a}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="wrap">
+      <p class="fineprint">{HOME.nota}</p>
+    </div>
+  </section>
+
+  <section class="docs-band" aria-labelledby="fichas-t">
+    <div class="wrap docs-band__inner">
+      <div>
+        <p class="label">Fichas técnicas oficiales</p>
+        <h2 id="fichas-t" class="docs-band__t">Solicita la ficha técnica de cualquier producto del portafolio. Nuestro equipo comercial te enviará la versión vigente.</h2>
+      </div>
+      <div class="docs-band__ctas">
+        <a class="btn btn--gold" href="/contacto/?motivo=3">Solicitar ficha técnica <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href="/catalogo/">Ver catálogo</a>
+      </div>
+    </div>
+  </section>
+</Base>

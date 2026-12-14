@@ -1,0 +1,78 @@
+/* ──────────────────────────────────────────────────────────────
+   Piezas comunes de la familia Morano (banda Morano Gruppo, pie, contacto como
+   página y 404), heredadas de los sitios del grupo.
+   ────────────────────────────────────────────────────────────── */
+
+/* ── Banda Morano Gruppo ── */
+.gruppo-band {
+  background: var(--black-900);
+  color: var(--white);
+  padding-block: clamp(56px, 7vw, 96px);
+}
+.gruppo-band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 28px 48px;
+}
+.gruppo-band__inner > div {
+  display: grid;
+  gap: 18px;
+  max-width: 760px;
+}
+.gruppo-band .label {
+  color: rgba(255, 255, 255, 0.72);
+}
+.gruppo-band__title {
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 300;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+
+/* ── Pie ── */
+.site-footer__top {
+  grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
+}
+.site-footer__gruppo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+.site-footer .site-footer__gruppo:hover {
+  color: var(--gold-light);
+}
+@media (max-width: 1100px) {
+  .site-footer__top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .site-footer__logo {
+    width: 220px;
+  }
+}
+
+
+/* ── Contacto como página ── */
+.contact--page .contact__aside-inner {
+  padding-top: calc(var(--header-h) + clamp(44px, 6vw, 88px));
+}
+.contact--page .contact__form-wrap {
+  padding-top: calc(var(--header-h) + clamp(32px, 4vw, 64px));
+}
+.contact__list .icon {
+  display: inline;
+  vertical-align: -1px;
+}
+
+/* 404 */
+.notfound__title {
+  font-size: clamp(2.4rem, 6vw, 5.4rem);
+}

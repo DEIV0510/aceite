@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Picture from '../components/Picture.astro';
+import Icon from '../components/Icon.astro';
+import { NOSOTROS } from '../data/contenido.ts';
+import { SITE } from '../lib/site.ts';
+---
+
+<Base
+  title="Nosotros | Marca colombiana de aceites y margarinas — El Tesoro"
+  description="El Tesoro es una marca colombiana de aceites, margarinas y grasas vegetales para el consumidor, la gastronomía y la industria alimentaria. Una marca respaldada por Morano Gruppo."
+  path="/nosotros/"
+  current="/nosotros/"
+>
+  <PageHead migas={[['Nosotros']]} titulo={['El Tesoro.', 'Calidad que alimenta confianza.']} lead={NOSOTROS.intro}>
+    <p class="page-head__more muted">{NOSOTROS.intro2}</p>
+  </PageHead>
+
+  <section class="section about-t" aria-labelledby="mkt-t">
+    <div class="wrap grid about-t__grid">
+      <figure class="about-t__fig reveal">
+        <div class="photo">
+          <Picture name="aceite-familia" alt="Presentaciones de Aceite El Tesoro" sizes="(min-width: 1024px) 46vw, 92vw" />
+        </div>
+      </figure>
+      <div class="about-t__body">
+        <p class="label reveal">01</p>
+        <h2 id="mkt-t" class="h2 h2--md reveal">
+          <span>Más que productos,</span>
+          <span class="t2">soluciones para diferentes mercados.</span>
+        </h2>
+        <p class="lead reveal">{NOSOTROS.mercados}</p>
+        <p class="muted reveal">{NOSOTROS.objetivo}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section chain" aria-labelledby="chain-t">
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <h2 id="chain-t" class="h2 h2--md reveal">
+          <span>Del hogar</span>
+          <span class="t2">a la industria.</span>
+        </h2>
+        <p class="muted sec-head__text reveal">El Tesoro está presente en diferentes momentos de la cadena alimentaria.</p>
+      </div>
+      <ol class="needs__list needs__list--static" role="list">
+        {
+          NOSOTROS.momentos.map((m, i) => (
+            <li class="needs__item reveal" data-delay={i * 70}>
+              <span class="needs__n num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="needs__title">{m.titulo}</span>
+              <span class="needs__text">{m.texto}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="gruppo-band" aria-labelledby="gruppo-t">
+    <div class="wrap gruppo-band__inner">
+      <div>
+        <p class="label">02 · Una marca respaldada por Morano Gruppo</p>
+        <h2 id="gruppo-t" class="gruppo-band__title">{NOSOTROS.gruppo}</h2>
+      </div>
+      <a class="btn btn--ghost" href={SITE.gruppoUrl} rel="noopener" target="_blank">Morano Gruppo <Icon name="arrow-up-right" size={16} /></a>
+    </div>
+  </section>
+
+  <section class="docs-band docs-band--light" aria-labelledby="grow-t">
+    <div class="wrap docs-band__inner">
+      <div>
+        <p class="label">03 · Queremos crecer junto a nuestros clientes</p>
+        <h2 id="grow-t" class="docs-band__t">{NOSOTROS.crecer}</h2>
+      </div>
+      <div class="docs-band__ctas">
+        <a class="btn btn--gold" href="/contacto/">Contactar área comercial <Icon name="arrow" /></a>
+        <a class="btn btn--outline" href="/catalogo/">Conoce nuestros productos</a>
+      </div>
+    </div>
+  </section>
+</Base>

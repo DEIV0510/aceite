@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { NAV, SITE, wa } from '../lib/site.ts';
+import { LINEAS } from '../data/contenido.ts';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top site-footer__top--tesoro">
+      <div class="site-footer__brand">
+        <Logo class="site-footer__logo" variante="claro" eager={false} />
+        <p class="site-footer__desc">{SITE.descripcion}</p>
+        <a class="site-footer__gruppo" href={SITE.gruppoUrl} rel="noopener" target="_blank">
+          Una marca de Morano Gruppo <Icon name="arrow-up-right" size={14} />
+        </a>
+      </div>
+      <nav class="site-footer__col" aria-label="Navegación">
+        <h2 class="site-footer__h">Navegación</h2>
+        <ul role="list">
+          <li><a href="/">Inicio</a></li>
+          {NAV.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li><a href="/contacto/">Contacto</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer__col" aria-label="Catálogo">
+        <h2 class="site-footer__h">Catálogo</h2>
+        <ul role="list">
+          {LINEAS.map((l) => <li><a href={`/catalogo/#${l.id}`}>{l.nombre}</a></li>)}
+        </ul>
+      </nav>
+      <div class="site-footer__col site-footer__contact">
+        <h2 class="site-footer__h">Área comercial</h2>
+        <p>
+          <a href={wa('Hola, quiero información sobre los productos El Tesoro.')} rel="noopener" target="_blank">WhatsApp {SITE.telefono}</a>
+        </p>
+        <p><a href="/contacto/">Cotizaciones, muestras y fichas técnicas</a></p>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© {year} El Tesoro. Todos los derechos reservados.</p>
+      <p>Industria colombiana</p>
+    </div>
+  </div>
+</footer>

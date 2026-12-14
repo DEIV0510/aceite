@@ -1,0 +1,35 @@
+---
+// Logotipo oficial de El Tesoro. Dos versiones: burdeos (fondo claro) y con la
+// palabra en blanco (portada oscura). Con `auto`, la cabecera cambia de una a otra.
+import brand from '../data/brand.json';
+interface Props {
+  class?: string;
+  eager?: boolean;
+  /** claro = palabra en blanco (sobre oscuro); auto = las dos, según la cabecera. */
+  variante?: 'normal' | 'claro' | 'auto';
+}
+const { class: cls = '', eager = true, variante = 'normal' } = Astro.props;
+const d = brand.tesoro;
+const load = eager ? 'eager' : 'lazy';
+---
+
+{
+  variante === 'auto' ? (
+    <span class:list={['logo', 'logo--auto', cls]}>
+      <img class="logo__img logo__img--light" src="/brand/tesoro.png" width={d.width} height={d.height} alt="El Tesoro — Despierta el Sabor" loading={load} decoding="async" />
+      <img class="logo__img logo__img--dark" src="/brand/tesoro-claro.png" width={d.width} height={d.height} alt="" aria-hidden="true" loading={load} decoding="async" />
+    </span>
+  ) : (
+    <span class:list={['logo', cls]}>
+      <img
+        class="logo__img"
+        src={variante === 'claro' ? '/brand/tesoro-claro.png' : '/brand/tesoro.png'}
+        width={d.width}
+        height={d.height}
+        alt="El Tesoro — Despierta el Sabor"
+        loading={load}
+        decoding="async"
+      />
+    </span>
+  )
+}
