@@ -11,7 +11,7 @@ Mismas direcciones de la web anterior, para no romper enlaces:
 - `/`, `/nosotros/`, `/catalogo/`, `/industria/`, `/food-service/`, `/calidad/`, `/contacto/`
 - 13 fichas: `/aceite-el-tesoro/`, `/margarina-mesa-y-cocina/`, `/el-tesoro-suave/`, `/margarina-pan/`, `/margarina-dorado/`, `/margarina-alinado/`, `/margarina-real/`, `/margarina-multiproposito/`, `/margarina-reposteria/`, `/margarina-hojaldre/`, `/oleina-de-palma/`, `/fritta/`, `/grassa/`
 
-El formulario de contacto y los botones de cotización, muestra y ficha técnica abren WhatsApp (+57 318 516 2999) con el mensaje ya escrito. La web no guarda datos.
+El formulario de contacto y los botones de cotización, muestra y ficha técnica abren WhatsApp (+57 320 789 1737) con el mensaje ya escrito. La web no guarda datos.
 
 ## Dónde se cambia cada cosa
 

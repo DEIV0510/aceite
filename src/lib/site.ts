@@ -9,10 +9,10 @@ export const SITE = {
   lema: 'Despierta el Sabor',
   descripcion:
     'Marca colombiana de aceites, margarinas y grasas vegetales para el hogar, la gastronomía y la industria alimentaria. Una marca de Morano Gruppo.',
-  // Área comercial: el WhatsApp de la web anterior (Joinchat).
-  whatsapp: '573185162999',
-  telefono: '+57 318 516 2999',
-  telefonoHref: 'tel:+573185162999',
+  // Área comercial: número dado por el cliente el 15-dic-2026 (antes, el 318 516 2999 de la web anterior).
+  whatsapp: '573207891737',
+  telefono: '+57 320 789 1737',
+  telefonoHref: 'tel:+573207891737',
   gruppoUrl: 'https://moranogruppo.com/',
   // Oficina (dada por el cliente el 15-dic-2026; la misma de Morano Gruppo y Morano Oleo).
   direccion: 'Cra 1C No. 22-58, Oficina 301',
