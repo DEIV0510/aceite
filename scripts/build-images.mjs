@@ -1,6 +1,6 @@
 // Optimiza las fotografías de El Tesoro (descargadas de aceiteeltesoro.com y del
 // material de Morano Gruppo, en Desktop\MATERIAL-CLIENTES\aceite-el-tesoro\web-actual\fotos).
-// Solo cambia formato y tamaño: no recorta ni retoca. Los envases con fondo
+// Solo cambia formato y tamaño: no recorta ni retoca (salvo LIMPIAR, abajo). Los envases con fondo
 // transparente (cajas y margarina de mesa) se asientan sobre blanco.
 // Salida: public/img/<nombre>-<ancho>.{avif,webp,jpg} + src/data/images.json.
 //
@@ -48,6 +48,16 @@ const PHOTOS = {
   'fritta': ['2026_10_Fritta-el-tesoro.png', 'envase'],
   'grassa': ['2026_10_El-tesoro-Grassa.png', 'envase'],
 };
+// Restos del recorte que traen los originales, lejos de la caja (una rayita roja
+// abajo, una sombra suelta arriba): se tapan de blanco. [x, y, ancho, alto] en
+// píxeles del original; entre el resto y la caja hay blanco puro.
+const LIMPIAR = {
+  'dorado': [160, 562, 30, 8],
+  'alinado': [124, 562, 30, 8],
+  'real': [126, 562, 30, 8],
+  'multiproposito': [108, 562, 30, 8],
+  'reposteria': [0, 0, 688, 42],
+};
 const WIDTHS = { hero: [960, 1440, 1920, 2560], foto: [640, 960, 1280], envase: [480, 720] };
 
 // ONLY=nombre1,nombre2 npm run images → procesa solo esas fotos y conserva el resto
@@ -65,7 +75,15 @@ for (const [name, [file, kind]] of Object.entries(PHOTOS)) {
   if (!existsSync(input)) throw new Error(`Falta el original: ${file}`);
   // Todo se asienta sobre blanco (los envases tienen fondo transparente; la foto
   // de portada trae canal alfa aunque es opaca).
-  const base = await sharp(input).rotate().flatten({ background: '#ffffff' }).png().toBuffer();
+  let base = await sharp(input).rotate().flatten({ background: '#ffffff' }).png().toBuffer();
+  const tapa = LIMPIAR[name];
+  if (tapa) {
+    const [left, top, w, h] = tapa;
+    base = await sharp(base)
+      .composite([{ input: { create: { width: w, height: h, channels: 3, background: '#ffffff' } }, left, top }])
+      .png()
+      .toBuffer();
+  }
   const meta = await sharp(base).metadata();
   const { width, height } = meta;
   const widths = [...new Set(WIDTHS[kind].map((w) => Math.min(w, width)))];
@@ -77,7 +95,7 @@ for (const [name, [file, kind]] of Object.entries(PHOTOS)) {
     await pipe.clone().webp({ quality: 76, effort: 6 }).toFile(join(OUT, `${name}-${w}.webp`));
     await pipe.clone().jpeg({ quality: 80, mozjpeg: true, progressive: true }).toFile(join(OUT, `${name}-${w}.jpg`));
   }
-  manifest[name] = { width, height, widths, color, v: hash(readFileSync(input)), ...(kind === 'envase' ? { envase: true } : {}) };
+  manifest[name] = { width, height, widths, color, v: hash(tapa ? Buffer.concat([readFileSync(input), Buffer.from(tapa.join())]) : readFileSync(input)), ...(kind === 'envase' ? { envase: true } : {}) };
   console.log(name, `${width}×${height}`, widths.join('/'));
 }
 
