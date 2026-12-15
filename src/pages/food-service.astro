@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import Picture from '../components/Picture.astro';
+import Chef from '../components/Chef.astro';
 import Icon from '../components/Icon.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { FOOD_SERVICE, producto } from '../data/contenido.ts';
@@ -10,7 +10,7 @@ import { wa } from '../lib/site.ts';
 
 <Base
   title="Food Service | Rendimiento para cocinas que nunca paran — El Tesoro"
-  description="Aceites, margarinas y grasas vegetales para restaurantes, hoteles, panaderías, cafeterías, catering y cocinas institucionales. Aceite El Tesoro en presentación de 20 litros."
+  description="Aceites, margarinas y grasas vegetales para restaurantes, hoteles, panaderías, cafeterías, catering y cocinas institucionales. El Tesoro Chef, el bidón de 20 litros para hoteles y restaurantes."
   path="/food-service/"
   current="/food-service/"
   waTexto="Hola, quiero cotizar productos El Tesoro para mi negocio."
@@ -41,27 +41,7 @@ import { wa } from '../lib/site.ts';
     </div>
   </section>
 
-  <section class="twenty" aria-labelledby="twenty-t">
-    <div class="wrap grid twenty__grid">
-      <figure class="twenty__fig reveal">
-        <div class="photo">
-          <Picture name="aceite-20l" alt="Aceite El Tesoro en presentación de 20 litros" sizes="(min-width: 1024px) 50vw, 92vw" />
-        </div>
-      </figure>
-      <div class="twenty__body">
-        <p class="label reveal">Presentación 20 L</p>
-        <h2 id="twenty-t" class="h2 h2--md reveal">
-          <span>Aceite El Tesoro</span>
-          <span class="t2 num">20 litros.</span>
-        </h2>
-        <p class="lead reveal">{FOOD_SERVICE.veinte}</p>
-        <div class="hero__ctas reveal">
-          <a class="btn btn--gold" href={wa('Hola, quiero cotizar Aceite El Tesoro en presentación de 20 litros.')} rel="noopener" target="_blank">Cotizar 20 litros <Icon name="arrow-up-right" size={16} /></a>
-          <a class="btn btn--ghost" href="/aceite-el-tesoro/">Ver ficha</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <Chef foodService />
 
   <section class="section" aria-labelledby="prod-t">
     <div class="wrap">

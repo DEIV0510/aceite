@@ -84,30 +84,9 @@
 .hero--tesoro .hero__line:last-child > span {
   color: var(--gold-light);
 }
-.hero--tesoro .hero__trust li {
-  letter-spacing: 0.14em;
-}
-@media (max-width: 1180px) {
-  .hero--tesoro .hero__trust {
-    gap: 10px 0;
-  }
-}
 @media (max-width: 767px) {
   .hero--tesoro .hero__title {
     font-size: clamp(2.3rem, 11vw, 3.6rem);
-  }
-  .hero--tesoro .hero__trust {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 16px;
-  }
-  .hero--tesoro .hero__trust li {
-    white-space: normal;
-    border: 0;
-    margin: 0;
-    padding: 0;
-    font-size: 0.6875rem;
-    line-height: 1.45;
   }
 }
 
@@ -517,11 +496,6 @@
   grid-row: auto;
   padding: 0;
 }
-.fineprint {
-  margin-top: clamp(40px, 5vw, 64px);
-  font-size: 0.75rem;
-  color: var(--gray);
-}
 @media (max-width: 1023px) {
   .quality-home__text,
   .proof {
@@ -759,50 +733,6 @@
   font-size: 1.0625rem;
   font-weight: 500;
 }
-.twenty {
-  background: var(--black);
-  color: var(--white);
-  padding-block: clamp(72px, 9vw, 128px);
-}
-.twenty .label {
-  color: rgba(255, 255, 255, 0.72);
-}
-.twenty .t2 {
-  color: var(--gold-light);
-}
-.twenty__grid {
-  row-gap: 40px;
-  align-items: center;
-}
-.twenty__fig {
-  grid-column: 1 / span 6;
-}
-.twenty__fig .photo {
-  aspect-ratio: 3 / 2;
-}
-.twenty__body {
-  grid-column: 8 / -1;
-  display: grid;
-  gap: 22px;
-  justify-items: start;
-}
-.twenty__body .lead {
-  color: rgba(255, 255, 255, 0.86);
-}
-@media (max-width: 1023px) {
-  .fs-pro__body,
-  .clients,
-  .twenty__fig,
-  .twenty__body {
-    grid-column: 1 / -1;
-  }
-}
-@media (max-width: 400px) {
-  .clients {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Nosotros */
 .about-t__grid {
   row-gap: 40px;
@@ -1024,7 +954,7 @@
 }
 .gallery__c {
   grid-column: 1 / span 8;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 1280 / 895; /* bidón completo, sin recorte */
 }
 @media (max-width: 760px) {
   .gallery__a,
@@ -1120,13 +1050,217 @@
     display: none;
   }
 }
-@media (max-width: 767px) {
-  .hero--tesoro .hero__trust li::before {
-    background: var(--gold-light);
-  }
-}
 @media (min-width: 1024px) {
   .q-attr__head {
     margin-bottom: clamp(36px, 5vw, 64px);
   }
+}
+@media (max-width: 1023px) {
+  .fs-pro__body,
+  .clients {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 400px) {
+  .clients {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Franja de confianza: una sola línea en PC; dos y dos, alineadas, en lo demás ── */
+.hero--tesoro .hero__foot {
+  display: block;
+}
+.hero--tesoro .hero__trust {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(20px, 4vw, 48px);
+}
+.hero--tesoro .hero__trust li,
+.hero--tesoro .hero__trust li:last-child {
+  margin: 0;
+  padding: 11px 0;
+  border: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  letter-spacing: 0.1em;
+  white-space: normal;
+}
+.hero--tesoro .hero__trust li:nth-child(n + 3) {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.hero--tesoro .hero__trust li::before {
+  content: none;
+}
+@media (min-width: 1240px) {
+  .hero--tesoro .hero__trust {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 0;
+  }
+  .hero--tesoro .hero__trust li,
+  .hero--tesoro .hero__trust li:last-child,
+  .hero--tesoro .hero__trust li:nth-child(n + 3) {
+    padding: 4px 0;
+    border: 0;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 767px) {
+  .hero--tesoro .hero__foot {
+    padding-block: 6px 14px;
+  }
+  .hero--tesoro .hero__trust li,
+  .hero--tesoro .hero__trust li:last-child {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* ── Morano Gruppo ── */
+.hero__gruppo {
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+.hero__gruppo::before {
+  background: var(--gold-light);
+}
+@media (hover: hover) {
+  .hero__gruppo:hover {
+    color: var(--gold-light);
+  }
+}
+.gband {
+  padding-block: clamp(40px, 5vw, 72px);
+  background: var(--ivory);
+  border-top: 1px solid var(--line-soft);
+}
+.gband__grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px clamp(28px, 5vw, 80px);
+}
+.gband__logo img {
+  display: block;
+  width: 132px;
+  height: auto;
+}
+.gband__txt {
+  display: grid;
+  gap: 10px;
+  max-width: 68ch;
+}
+@media (max-width: 960px) {
+  .gband__grid {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}
+.pdp__gruppo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-underline-offset: 4px;
+}
+
+/* ── El Tesoro Chef (bidón de 20 L) ── */
+.chef {
+  background: var(--black);
+  color: var(--white);
+  padding-block: clamp(64px, 8vw, 112px);
+}
+.chef .label {
+  color: rgba(255, 255, 255, 0.78);
+}
+.chef .label::before {
+  background: var(--gold-light);
+}
+.chef .t2 {
+  color: var(--gold-light);
+}
+.chef__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 44px clamp(32px, 5vw, 80px);
+}
+/* La foto va completa: se ve el bidón entero y la etiqueta */
+.chef__fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.chef__body {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+.chef__txt {
+  max-width: 46ch;
+  color: rgba(255, 255, 255, 0.72);
+}
+.chef__datos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  margin: 8px 0 0;
+  border-block: 1px solid rgba(255, 255, 255, 0.18);
+}
+.chef__datos > div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px 12px 18px 0;
+}
+.chef__datos > div + div {
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+.chef__datos dt {
+  order: 2;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.72);
+}
+.chef__datos dd {
+  margin: 0;
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+.chef__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: min(100%, 560px);
+  margin-top: 8px;
+}
+/* En una fila o apilados, siempre llenan el mismo ancho */
+.chef__ctas .btn {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+@media (max-width: 1023px) {
+  .chef {
+    padding-top: 0;
+  }
+  .chef__grid {
+    grid-template-columns: 1fr;
+  }
+  .chef__fig {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+}
+@media (max-width: 560px) {
+  .chef__ctas,
+  .chef__ctas .btn {
+    width: 100%;
+  }
+}
+
+/* Encabezado opaco: al bajar no se transparenta el texto que pasa por detrás */
+.site-header:not([data-solid='false']) {
+  background: var(--white);
 }

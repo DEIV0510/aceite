@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Picture from '../components/Picture.astro';
 import Icon from '../components/Icon.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { PRODUCTOS, linea, producto, type Producto } from '../data/contenido.ts';
+import { CHEF, PRODUCTOS, linea, producto, type Producto } from '../data/contenido.ts';
 import { SITE, wa } from '../lib/site.ts';
 import images from '../data/images.json';
 
@@ -80,6 +80,12 @@ const breadcrumb = {
               <dt>Línea</dt>
               <dd>{l.nombre}</dd>
             </div>
+            <div>
+              <dt>Una marca de</dt>
+              <dd>
+                <a class="pdp__gruppo" href={SITE.gruppoUrl} rel="noopener" target="_blank">Morano Gruppo <Icon name="arrow-up-right" size={14} /></a>
+              </dd>
+            </div>
           </dl>
           <div class="pdp__ctas">
             <a class="btn btn--gold" href={`/contacto/?producto=${p.slug}&motivo=1`}>Solicitar cotización <Icon name="arrow" /></a>
@@ -133,7 +139,7 @@ const breadcrumb = {
                 <Picture name="aceite-botella" alt="Botella de Aceite El Tesoro" sizes="(min-width: 1024px) 28vw, 46vw" />
               </figure>
               <figure class="gallery__c photo">
-                <Picture name="aceite-20l" alt="Aceite El Tesoro en presentación de 20 litros" sizes="(min-width: 1024px) 60vw, 92vw" />
+                <Picture name="chef" alt={CHEF.alt} sizes="(min-width: 1024px) 60vw, 92vw" />
               </figure>
             </div>
           </div>

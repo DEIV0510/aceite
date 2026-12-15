@@ -14,6 +14,11 @@ export const SITE = {
   telefono: '+57 318 516 2999',
   telefonoHref: 'tel:+573185162999',
   gruppoUrl: 'https://moranogruppo.com/',
+  // Oficina (dada por el cliente el 15-dic-2026; la misma de Morano Gruppo y Morano Oleo).
+  direccion: 'Cra 1C No. 22-58, Oficina 301',
+  edificio: 'Edificio Bahía Centro',
+  ciudad: 'Santa Marta, Magdalena, Colombia',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Edificio+Bahia+Centro+Carrera+1C+22-58+Santa+Marta+Colombia',
 };
 
 /** Enlace de WhatsApp con el mensaje ya escrito. */

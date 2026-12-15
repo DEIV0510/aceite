@@ -30,13 +30,22 @@ const year = new Date().getFullYear();
           {LINEAS.map((l) => <li><a href={`/catalogo/#${l.id}`}>{l.nombre}</a></li>)}
         </ul>
       </nav>
-      <div class="site-footer__col site-footer__contact">
+      <address class="site-footer__col site-footer__contact">
         <h2 class="site-footer__h">Área comercial</h2>
         <p>
           <a href={wa('Hola, quiero información sobre los productos El Tesoro.')} rel="noopener" target="_blank">WhatsApp {SITE.telefono}</a>
         </p>
         <p><a href="/contacto/">Cotizaciones, muestras y fichas técnicas</a></p>
-      </div>
+        <p>
+          <a href={SITE.mapsUrl} rel="noopener" target="_blank">
+            {SITE.direccion}
+            <br />
+            {SITE.edificio}
+            <br />
+            {SITE.ciudad}
+          </a>
+        </p>
+      </address>
     </div>
     <div class="site-footer__bottom">
       <p>© {year} El Tesoro. Todos los derechos reservados.</p>

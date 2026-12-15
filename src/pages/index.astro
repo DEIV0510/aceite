@@ -4,6 +4,8 @@ import Picture from '../components/Picture.astro';
 import Icon from '../components/Icon.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Contacto from '../components/Contacto.astro';
+import Chef from '../components/Chef.astro';
+import GruppoBand from '../components/GruppoBand.astro';
 import { CALIDAD, DESTACADOS, HOME, SEGMENTOS, producto } from '../data/contenido.ts';
 import { SITE, wa } from '../lib/site.ts';
 import images from '../data/images.json';
@@ -31,7 +33,9 @@ const heroSet = images.palma.widths.map((w) => `/img/palma-${w}.avif${v} ${w}w`)
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="wrap hero__grid">
       <div class="hero__content">
-        <p class="label hero__label">El Tesoro · {SITE.lema}</p>
+        <a class="label hero__label hero__gruppo" href={SITE.gruppoUrl} rel="noopener" target="_blank">
+          Una marca de Morano Gruppo <Icon name="arrow-up-right" size={14} />
+        </a>
         <h1 id="hero-title" class="display hero__title">
           <span class="visually-hidden">El Tesoro — </span>
           {HOME.titulo.map((t) => <span class="hero__line"><span>{t}</span></span>)}
@@ -79,6 +83,8 @@ const heroSet = images.palma.widths.map((w) => `/img/palma-${w}.avif${v} ${w}w`)
     </div>
   </section>
 
+  <Chef />
+
   <!-- Un Tesoro para cada necesidad -->
   <section class="section needs" aria-labelledby="needs-title">
     <div class="wrap">
@@ -110,6 +116,8 @@ const heroSet = images.palma.widths.map((w) => `/img/palma-${w}.avif${v} ${w}w`)
       </ol>
     </div>
   </section>
+
+  <GruppoBand />
 
   <!-- Productos destacados -->
   <section class="section featured" aria-labelledby="featured-title">
@@ -180,9 +188,6 @@ const heroSet = images.palma.widths.map((w) => `/img/palma-${w}.avif${v} ${w}w`)
           ))
         }
       </dl>
-    </div>
-    <div class="wrap">
-      <p class="fineprint reveal">{HOME.nota}</p>
     </div>
   </section>
 

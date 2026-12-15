@@ -29,7 +29,8 @@ const PHOTOS = {
   // Aceite El Tesoro
   'aceite-etiqueta': ['el-tesoro-etiqueta-nueva-2026-11.jpeg', 'foto'], // etiqueta nueva (nov-2026), pieza vertical completa
   'aceite-botella': ['2025_11_img40.jpg', 'foto'],
-  'aceite-20l': ['2025_11_img34.jpg', 'foto'],
+  // El Tesoro Chef, bidón de 20 L con la etiqueta nueva (enviada por el cliente, 15-dic-2026)
+  'chef': ['2026-12-15_bidon-chef-20l.webp', 'foto'],
   'aceite-familia': ['2025_11_img67.jpg', 'foto'],
   // Despacho: cajas El Tesoro en el contenedor (foto enviada por el cliente, 2-dic-2026)
   'despacho': ['2026-12-02_exportacion-montacargas-el-tesoro.jpeg', 'foto'],

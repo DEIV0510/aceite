@@ -48,7 +48,7 @@ const organization = {
   image: `${SITE.url}/img/og-el-tesoro.jpg`,
   description: SITE.descripcion,
   telephone: SITE.telefono,
-  address: { '@type': 'PostalAddress', addressCountry: 'CO' },
+  address: { '@type': 'PostalAddress', streetAddress: `${SITE.direccion}, ${SITE.edificio}`, addressLocality: 'Santa Marta', addressRegion: 'Magdalena', addressCountry: 'CO' },
   parentOrganization: { '@type': 'Organization', name: 'Morano Gruppo', url: SITE.gruppoUrl },
 };
 const ld = [organization, ...jsonLd];

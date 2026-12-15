@@ -1,0 +1,46 @@
+---
+// El Tesoro Chef: el bidón de 20 litros, producto insignia para hoteles y
+// restaurantes. Va en la portada y en Food Service. La foto se muestra completa.
+import Picture from './Picture.astro';
+import Icon from './Icon.astro';
+import { CHEF } from '../data/contenido.ts';
+import { wa } from '../lib/site.ts';
+interface Props {
+  /** En Food Service el segundo botón lleva a la ficha del aceite. */
+  foodService?: boolean;
+}
+const { foodService = false } = Astro.props;
+---
+
+<section class="chef" id="chef" aria-labelledby="chef-title">
+  <div class="wrap chef__grid">
+    <figure class="chef__fig reveal">
+      <Picture name="chef" alt={CHEF.alt} sizes="(min-width: 1024px) 56vw, 100vw" />
+    </figure>
+    <div class="chef__body">
+      <p class="label reveal">{CHEF.label}</p>
+      <h2 id="chef-title" class="h2 reveal">
+        <span>El Tesoro</span>
+        <span class="t2">Chef.</span>
+      </h2>
+      <p class="lead reveal">{CHEF.lead}</p>
+      <p class="chef__txt reveal">{CHEF.texto}</p>
+      <dl class="chef__datos reveal">
+        {
+          CHEF.datos.map((d) => (
+            <div>
+              <dt>{d.texto}</dt>
+              <dd class="num">{d.valor}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="chef__ctas reveal">
+        <a class="btn btn--gold" href={wa('Hola, quiero cotizar El Tesoro Chef de 20 litros para mi negocio.')} rel="noopener" target="_blank">
+          Cotizar El Tesoro Chef <Icon name="arrow-up-right" size={16} />
+        </a>
+        {foodService ? <a class="btn btn--ghost" href="/aceite-el-tesoro/">Ver ficha</a> : <a class="btn btn--ghost" href="/food-service/">Food Service</a>}
+      </div>
+    </div>
+  </div>
+</section>

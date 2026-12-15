@@ -32,16 +32,16 @@
     "color": "#6898d8",
     "v": "441d8dd4"
   },
-  "aceite-20l": {
-    "width": 1600,
-    "height": 1067,
+  "chef": {
+    "width": 1280,
+    "height": 895,
     "widths": [
       640,
       960,
       1280
     ],
-    "color": "#c8d8f8",
-    "v": "09ccc169"
+    "color": "#d8d8e8",
+    "v": "c6d420c6"
   },
   "aceite-familia": {
     "width": 1600,

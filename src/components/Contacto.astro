@@ -3,7 +3,7 @@
 // comercial (la web no guarda datos). Mismos campos de la web anterior.
 import Icon from './Icon.astro';
 import { SITE, wa } from '../lib/site.ts';
-import { FORM, PRODUCTOS } from '../data/contenido.ts';
+import { CHEF, FORM, PRODUCTOS } from '../data/contenido.ts';
 interface Props {
   /** En la página /contacto/ el título es el h1. */
   pagina?: boolean;
@@ -34,11 +34,23 @@ const Titulo = pagina ? 'h1' : 'h2';
             </dd>
           </div>
           <div>
+            <dt>Oficina</dt>
+            <dd>
+              <a href={SITE.mapsUrl} rel="noopener" target="_blank">
+                {SITE.direccion}
+                <br />
+                {SITE.edificio}
+                <br />
+                {SITE.ciudad} <Icon name="arrow-up-right" size={12} />
+              </a>
+            </dd>
+          </div>
+          <div>
             <dt>Atendemos</dt>
             <dd>Distribuidores, restaurantes, hoteles, panaderías, industria y supermercados.</dd>
           </div>
           <div>
-            <dt>Respaldo</dt>
+            <dt>Una marca de</dt>
             <dd>
               <a href={SITE.gruppoUrl} rel="noopener" target="_blank">Morano Gruppo <Icon name="arrow-up-right" size={12} /></a>
             </dd>
@@ -82,6 +94,7 @@ const Titulo = pagina ? 'h1' : 'h2';
           <span>Producto de interés</span>
           <select class="input" name="producto" data-producto>
             <option value="Varios / no estoy seguro">Varios / no estoy seguro</option>
+            <option value={`${CHEF.nombre} 20 L`} data-slug="el-tesoro-chef">{CHEF.nombre} 20 L</option>
             {PRODUCTOS.map((p) => <option value={p.nombre} data-slug={p.slug}>{p.nombre}</option>)}
           </select>
         </label>

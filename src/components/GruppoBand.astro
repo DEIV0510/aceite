@@ -1,0 +1,19 @@
+---
+// Mención a Morano Gruppo con su logotipo y enlace (como en las otras webs del grupo).
+import Icon from './Icon.astro';
+import { NOSOTROS } from '../data/contenido.ts';
+import { SITE } from '../lib/site.ts';
+---
+
+<section class="gband" aria-labelledby="gband-title">
+  <div class="wrap gband__grid">
+    <a class="gband__logo reveal" href={SITE.gruppoUrl} rel="noopener" target="_blank" aria-label="Morano Gruppo (se abre en una pestaña nueva)">
+      <img src="/brand/gruppo-v.png" width="443" height="260" alt="Morano Gruppo" loading="lazy" decoding="async" />
+    </a>
+    <div class="gband__txt reveal">
+      <h2 id="gband-title" class="h3">Una marca respaldada por Morano Gruppo</h2>
+      <p class="muted">{NOSOTROS.gruppo}</p>
+    </div>
+    <a class="btn btn--outline reveal" href={SITE.gruppoUrl} rel="noopener" target="_blank">Conocer Morano Gruppo <Icon name="arrow-up-right" size={16} /></a>
+  </div>
+</section>
